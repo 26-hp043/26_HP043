@@ -1,0 +1,38 @@
+# 소개 페이지 배포 (GitHub Pages).
+#
+# `site/`의 정적 파일만 올린다. BlueLog 서비스 자체는 백엔드가 필요해 Pages에서
+# 실행되지 않는다 — 이 페이지는 소개용이다. 프런트엔드 빌드와 무관하다.
+#
+# 저장소 설정(Settings → Pages → Source)이 「GitHub Actions」여야 배포된다.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
