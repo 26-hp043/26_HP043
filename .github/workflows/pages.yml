@@ -1,7 +1,13 @@
-# 소개 페이지 배포 (GitHub Pages).
+# 소개 페이지 + 목업 데모 배포 (GitHub Pages).
 #
-# `site/`의 정적 파일만 올린다. BlueLog 서비스 자체는 백엔드가 필요해 Pages에서
-# 실행되지 않는다 — 이 페이지는 소개용이다. 프런트엔드 빌드와 무관하다.
+# 올라가는 것은 둘이다.
+#
+#   /26_HP043/        `site/`의 정적 소개 페이지
+#   /26_HP043/demo/   프런트엔드를 `VITE_DEMO=1`로 빌드한 **목업 데모** — 백엔드 없이
+#                     `frontend/src/demo/fixtures.json`의 표본 응답으로 화면이 돈다.
+#                     시크릿·백엔드·Cloudflare를 쓰지 않는다(`frontend/README.md` 「목업 데모」).
+#
+# 프로덕션 화면(Cloudflare Pages)은 `deploy.yml`이 따로 배포하며, 이 워크플로와 무관하다.
 #
 # 저장소 설정(Settings → Pages → Source)이 「GitHub Actions」여야 배포된다.
 name: Pages
@@ -9,7 +15,7 @@ name: Pages
 on:
   push:
     branches: [main]
-    paths: ['site/**', '.github/workflows/pages.yml']
+    paths: ['site/**', 'frontend/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -24,15 +30,51 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # npm ci + 빌드 정상 소요 1~2분 (#533 — 멈춤 상한).
+    timeout-minutes: 15
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      # 데모가 서빙되는 하위 경로. 빌드의 `base`와 아래 404 안내가 같은 값을 쓴다.
+      DEMO_BASE: /26_HP043/demo/
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "22.22.0"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: 목업 데모 빌드
+        working-directory: frontend
+        env:
+          VITE_DEMO: "1"
+          VITE_DEMO_BASE: ${{ env.DEMO_BASE }}
+        run: |
+          npm ci
+          npm run build
+
+      # SPA 직접 진입(`/26_HP043/demo/vessels/…`)은 Pages에서 404가 된다. 프로젝트 사이트의
+      # 404 문서는 **사이트 루트의 `404.html` 하나**라서, 데모의 `index.html`을 그 자리에
+      # 두고 데모 밖 경로면 소개 페이지로 돌려보내는 한 줄을 앞에 붙인다.
+      # `_headers`·`_redirects`는 Cloudflare 전용 설정이라 뺀다.
+      - name: 소개 페이지 + 데모 조립
+        run: |
+          mkdir -p _site
+          cp -R site/. _site/
+          cp -R frontend/dist _site/demo
+          rm -f _site/demo/_headers _site/demo/_redirects
+          site_root="${DEMO_BASE%demo/}"
+          guard="<script>if(!location.pathname.startsWith('${DEMO_BASE}'))location.replace('${site_root}')</script>"
+          sed "s|<head>|<head>${guard}|" _site/demo/index.html > _site/404.html
+          grep -q "location.replace" _site/404.html
+          du -sh _site _site/demo/basemap
+
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: site
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

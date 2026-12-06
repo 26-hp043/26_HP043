@@ -4,6 +4,7 @@ import type { HarborRendererModel } from './harborRenderer'
 import type { MapRenderer } from './renderer'
 import { mapQualityPolicy } from './quality'
 import { fallbackMessage } from '../../api/base'
+import { withBase } from '../../basePath'
 
 type Point = readonly [number, number]
 interface HarborData {
@@ -13,8 +14,8 @@ interface HarborData {
 }
 
 const PORTS = {
-  busan: { url: '/harbor/busan-north-port.json', label: '부산 북항' },
-  singapore: { url: '/harbor/singapore-harbor.json', label: '싱가포르 항만' },
+  busan: { url: withBase('/harbor/busan-north-port.json'), label: '부산 북항' },
+  singapore: { url: withBase('/harbor/singapore-harbor.json'), label: '싱가포르 항만' },
 } as const
 
 function disposeMaterial(material: THREE.Material) {

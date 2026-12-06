@@ -2,12 +2,14 @@
 
 > 중소선사를 위한 CII 예측 및 운항 의사결정 보조 플랫폼
 
+> **▶ [Live demo (mock data)](https://26-hp043.github.io/26_HP043/demo/)** — 백엔드 없이 예시 데이터(선박 5척)로 도는 웹 화면 데모입니다. 저장·수정은 반영되지 않고 계산 결과는 미리 받아 둔 표본입니다. 소개 페이지는 [26-hp043.github.io/26_HP043](https://26-hp043.github.io/26_HP043/), 로컬 빌드 방법은 `frontend/README.md` 「목업 데모」 절에 있습니다.
+
 | 항목 | 내용 |
 |---|---|
 | 문서명 | README.md |
 | 버전 | v1.0 |
 | 상태 | 운영 중 — 저장소 진입점 |
-| 최종 수정일 | 2026-10-07 |
+| 최종 수정일 | 2026-12-06 |
 | 하위 문서 | `PRD.md`, `TECH_SPEC.md`, `API_SPEC.md`, `DB_SCHEMA.md`, `TEST_PLAN.md`, `AGENTS.md`, `DESIGN_SYSTEM.md`, `UIFLOW.md` |
 | 문서 목적 | 프로젝트 개요·문서 구조·MVP 범위를 안내한다. 규범적 내용은 각 정본이 소유하며 본 문서는 요약만 담는다 |
 
@@ -784,3 +786,4 @@ docker compose exec -T db sh -c 'cubrid server stop cii_test; cubrid deletedb ci
 | 2026-10-18 | `#2534` | 문서 구조 표의 `DESIGN_SYSTEM.md` 행을 **v2.41**로 — `§4.5` 항구 이름 표시 규정 신설(기록의 항구를 화면에 적는 규칙이 `VoyagePanel`의 주석에만 있어 정박 탭이 저장값 「BUSAN」을 그대로 보였다 · `§4.4`와 같은 갈래로 저장은 원문 · 표시는 `name_ko` · 목록 밖과 조회 실패는 저장값 그대로) (#2434) |
 | 2026-10-18 | `#2535` | 문서 구조 표의 `DESIGN_SYSTEM.md` 행을 **v2.42**로 — `§4.1` 「경계값을 값 옆에 적지 않는다」 확정(3자리 고정이라 경계 양쪽 두 입력이 같은 숫자로 나오지만, 가늠은 여유율 문구(0.1% 미만)와 등급 스케일 바가, 경계값 숫자는 목표 등급 카드 풀이와 CII 상한이 이미 맡는다 · `#2352`가 미룬 결정) (#2427) |
 | 2026-10-25 | `#2562` | 문서 구조 표의 `API_SPEC.md` 행을 **v1.57**(선체 상태 보정 % §2.3·§5.1), `DB_SCHEMA.md` 행을 **v1.40**(선체 상태 보정 071)으로 (`#2561`) |
+| 2026-12-06 | `#2590` | 첫머리에 **목업 데모 링크**(`https://26-hp043.github.io/26_HP043/demo/`)를 더했다 — `VITE_DEMO=1` 빌드를 GitHub Pages 소개 페이지 아래 `/demo/`에 올린다(`.github/workflows/pages.yml` · `frontend/README.md` 「목업 데모」) |

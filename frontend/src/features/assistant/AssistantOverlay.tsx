@@ -11,6 +11,7 @@ import { avatarMood, turnMood, type AvatarMood } from './avatarMood'
 import { stripMarkdown } from './plainText'
 import { closeIntroHint, dismissIntroHint, shouldShowIntroHint } from './introHint'
 import { Field } from '../../components/Field'
+import { withBase } from '../../basePath'
 import { Icon } from '../../components/Icon'
 import { NO_TIMESTAMP_TEXT, formatTimestamp } from '../../display/format'
 
@@ -64,10 +65,10 @@ const INTRO_HINT_DISMISS = '다시 보지 않기'
  * `@2x`는 `srcSet`의 밀도 서술자로만 고른다. 표시 크기는 CSS
  * (`--assistant-launcher-size` · `--assistant-intro-art-height`)가 갖는다.
  */
-const LAUNCHER_FACE_1X = '/brand/beomi/beomi-3d-default-56@1x.webp'
-const LAUNCHER_FACE_2X = '/brand/beomi/beomi-3d-default-56@2x.webp'
-const INTRO_ART_1X = '/brand/beomi/beomi-3d-intro-160@1x.webp'
-const INTRO_ART_2X = '/brand/beomi/beomi-3d-intro-160@2x.webp'
+const LAUNCHER_FACE_1X = withBase('/brand/beomi/beomi-3d-default-56@1x.webp')
+const LAUNCHER_FACE_2X = withBase('/brand/beomi/beomi-3d-default-56@2x.webp')
+const INTRO_ART_1X = withBase('/brand/beomi/beomi-3d-intro-160@1x.webp')
+const INTRO_ART_2X = withBase('/brand/beomi/beomi-3d-intro-160@2x.webp')
 
 /*
  * 표정별 아바타 (`#2009`). 머리는 3D 얼굴 40, 말풍선 옆은 2D 얼굴 28 —
@@ -78,14 +79,14 @@ const INTRO_ART_2X = '/brand/beomi/beomi-3d-intro-160@2x.webp'
  * 화면이 깨지지도 않는다.
  */
 const HEAD_FACE: Readonly<Record<AvatarMood, readonly [string, string]>> = {
-  default: ['/brand/beomi/beomi-3d-default-40@1x.webp', '/brand/beomi/beomi-3d-default-40@2x.webp'],
-  guide: ['/brand/beomi/beomi-3d-guide-40@1x.webp', '/brand/beomi/beomi-3d-guide-40@2x.webp'],
-  warning: ['/brand/beomi/beomi-3d-warning-40@1x.webp', '/brand/beomi/beomi-3d-warning-40@2x.webp'],
+  default: [withBase('/brand/beomi/beomi-3d-default-40@1x.webp'), withBase('/brand/beomi/beomi-3d-default-40@2x.webp')],
+  guide: [withBase('/brand/beomi/beomi-3d-guide-40@1x.webp'), withBase('/brand/beomi/beomi-3d-guide-40@2x.webp')],
+  warning: [withBase('/brand/beomi/beomi-3d-warning-40@1x.webp'), withBase('/brand/beomi/beomi-3d-warning-40@2x.webp')],
 }
 const TURN_FACE: Readonly<Record<AvatarMood, string>> = {
-  default: '/brand/beomi/beomi-2d-default.svg',
-  guide: '/brand/beomi/beomi-2d-guide.svg',
-  warning: '/brand/beomi/beomi-2d-warning.svg',
+  default: withBase('/brand/beomi/beomi-2d-default.svg'),
+  guide: withBase('/brand/beomi/beomi-2d-guide.svg'),
+  warning: withBase('/brand/beomi/beomi-2d-warning.svg'),
 }
 
 const PLACEHOLDER = '계산 결과에 대해 물어보세요'
