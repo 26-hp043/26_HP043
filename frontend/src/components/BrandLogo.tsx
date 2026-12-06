@@ -1,4 +1,5 @@
 import './BrandLogo.css'
+import { withBase } from '../basePath'
 
 /**
  * 브랜드 로고 — 사이드바(`AppShell`)와 인증 화면(`AuthShell`)이 공유한다.
@@ -29,12 +30,12 @@ export function BrandLogo() {
     <span className="brand-logo">
       <img
         className="brand-logo__img brand-logo__img--light"
-        src="/brand/bluelog-logo-light.svg"
+        src={withBase('/brand/bluelog-logo-light.svg')}
         alt="BlueLog"
       />
       <img
         className="brand-logo__img brand-logo__img--dark"
-        src="/brand/bluelog-logo-dark.svg"
+        src={withBase('/brand/bluelog-logo-dark.svg')}
         alt="BlueLog"
       />
     </span>

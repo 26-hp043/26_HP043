@@ -23,8 +23,29 @@ import react from '@vitejs/plugin-react'
 const isRepoOnWindowsFilesystem =
   process.platform === 'linux' && process.cwd().startsWith('/mnt/')
 
+/**
+ * 목업 데모 빌드 (GitHub Pages).
+ *
+ * `VITE_DEMO=1`이면 `src/demo/install.ts`가 API를 표본 응답으로 바꾸고, 산출물은
+ * `https://26-hp043.github.io/26_HP043/demo/` — **하위 경로**에 올라간다. 그래서 `base`를
+ * 그 경로로 둔다. 다른 경로에 올릴 때는 `VITE_DEMO_BASE`로 바꾼다.
+ *
+ * 프로덕션(Cloudflare Pages)은 `VITE_DEMO`를 주지 않으므로 `base`가 기본값 `/` 그대로다.
+ */
+const isDemoBuild = process.env.VITE_DEMO === '1'
+const demoBase = process.env.VITE_DEMO_BASE ?? '/26_HP043/demo/'
+
 // https://vite.dev/config/
 export default defineConfig({
+  base: isDemoBuild ? demoBase : '/',
+  /*
+   * 데모 스위치는 **명령의 환경변수로만** 켠다 — `.env.local` 같은 파일로는 켜지지 않는다.
+   * `#528`에서 `.env.local`에만 있던 값 때문에 새로 clone한 환경이 옛 데모 모드로 떴고,
+   * 아무도 데모인 줄 몰랐다(`#542`). 여기서 값을 굳혀 `.env*` 파일의 `VITE_DEMO`를 덮는다.
+   */
+  define: {
+    'import.meta.env.VITE_DEMO': JSON.stringify(isDemoBuild ? '1' : ''),
+  },
   plugins: [react()],
   /*
    * 테스트 환경 (#557).

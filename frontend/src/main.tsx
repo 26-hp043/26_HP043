@@ -1,3 +1,5 @@
+// 목업 데모 어댑터 — 다른 모듈보다 먼저 평가돼야 한다(`demo/install.ts`). 프로덕션에서는 빈 모듈이다.
+import './demo/install'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles/fonts.css'
@@ -7,6 +9,7 @@ import './styles/card.css'
 import { ErrorBoundary, ErrorScreen } from './components/ErrorBoundary'
 import { LanguageProvider } from './i18n/Provider'
 import App from './App.tsx'
+import { withBase } from './basePath'
 
 /**
  * 루트 에러 경계 (`#823`).
@@ -52,7 +55,7 @@ createRoot(document.getElementById('root')!).render(
               <button
                 type="button"
                 className="error-screen__button"
-                onClick={() => window.location.assign('/')}
+                onClick={() => window.location.assign(withBase('/'))}
               >
                 처음 화면으로
               </button>

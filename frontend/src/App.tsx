@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { AppShell } from './layout/AppShell'
+import { ROUTER_BASENAME } from './basePath'
 import { RequireAuth } from './auth/RequireAuth'
 import { RequireOffice } from './auth/RequireOffice'
 import {
@@ -44,7 +45,7 @@ import { SettingsPage } from './pages/SettingsPage'
  */
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={ROUTER_BASENAME}>
       <Routes>
         {/*
           UIFLOW v2.1 §0 — 인증 화면(셸 밖·가드 밖).

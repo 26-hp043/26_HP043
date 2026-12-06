@@ -4,6 +4,7 @@ import { clearStored } from '../layout/globalContext'
 import { SCREEN_BY_ID } from '../screens'
 import { safeNext } from './safeNext'
 import { fallbackMessage } from '../api/base'
+import { withBase, withoutBase } from '../basePath'
 
 /**
  * 인증 세션 클라이언트 — `UIFLOW.md` §0 (#278).
@@ -651,8 +652,8 @@ function messageOf(body: unknown): string {
  */
 export function redirectToLogin(next?: string): void {
   if (typeof window === 'undefined') return
-  const target = next ?? `${window.location.pathname}${window.location.search}`
-  window.location.assign(`${LOGIN_PATH}?next=${encodeURIComponent(safeNext(target))}`)
+  const target = next ?? `${withoutBase(window.location.pathname)}${window.location.search}`
+  window.location.assign(withBase(`${LOGIN_PATH}?next=${encodeURIComponent(safeNext(target))}`))
 }
 
 /**
@@ -729,7 +730,7 @@ export async function logout(
   endSession()
 
   if (typeof window !== 'undefined') {
-    window.location.assign(LOGIN_PATH)
+    window.location.assign(withBase(LOGIN_PATH))
   }
 }
 
@@ -1032,7 +1033,7 @@ export async function updateUserRole(
 export function leaveAfterPasswordChange(): void {
   endSession()
   if (typeof window !== 'undefined') {
-    window.location.assign(LOGIN_PATH)
+    window.location.assign(withBase(LOGIN_PATH))
   }
 }
 
@@ -1091,7 +1092,7 @@ export async function deleteAccount(
 
   endSession()
   if (typeof window !== 'undefined') {
-    window.location.assign(LOGIN_PATH)
+    window.location.assign(withBase(LOGIN_PATH))
   }
 }
 

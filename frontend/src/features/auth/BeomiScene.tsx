@@ -1,5 +1,6 @@
 import './BeomiScene.css'
 import geometry from './beomiHello.geometry.json'
+import { withBase } from '../../basePath'
 
 /**
  * 로그인 화면 브랜드 판의 바다 (`#2076`).
@@ -202,10 +203,10 @@ const FOAM = [
   { left: 4, bottom: 78, size: 9, drift: 14, duration: 5, delay: 4.1, front: true },
 ] as const
 
-const BODY_1X = '/brand/beomi/beomi-3d-hello-body@1x.webp'
-const BODY_2X = '/brand/beomi/beomi-3d-hello-body@2x.webp'
-const FLIPPER_1X = '/brand/beomi/beomi-3d-hello-flipper@1x.webp'
-const FLIPPER_2X = '/brand/beomi/beomi-3d-hello-flipper@2x.webp'
+const BODY_1X = withBase('/brand/beomi/beomi-3d-hello-body@1x.webp')
+const BODY_2X = withBase('/brand/beomi/beomi-3d-hello-body@2x.webp')
+const FLIPPER_1X = withBase('/brand/beomi/beomi-3d-hello-flipper@1x.webp')
+const FLIPPER_2X = withBase('/brand/beomi/beomi-3d-hello-flipper@2x.webp')
 
 /** 암초 한 겹 — 멀고 흐린 겹과 가깝고 진한 겹을 따로 그린다. */
 function Reef({ far }: { readonly far: boolean }) {

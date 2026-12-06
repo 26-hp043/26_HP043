@@ -27,6 +27,8 @@
  * 「없음」으로 접고 **개략도로 떨어진다**(`PositionChart`).
  */
 
+import { withBase } from '../../basePath'
+
 /**
  * 자산 경로. 정적 서버가 HTTP Range를 지원해야 한다(nginx는 지원).
  *
@@ -34,7 +36,7 @@
  * `frontend/functions/basemap/[[path]].ts`가 이 경로에 `206`을 채운다 — 그 파일이
  * 없으면 아래 `hasBasemap`이 「없음」으로 접고 화면은 영영 개략도로 남는다.
  */
-export const BASEMAP_URL = '/basemap/bluelog.pmtiles'
+export const BASEMAP_URL = withBase('/basemap/bluelog.pmtiles')
 
 /**
  * 글리프(글자 모양) 자산의 자리.
@@ -43,7 +45,7 @@ export const BASEMAP_URL = '/basemap/bluelog.pmtiles'
  * 사라진다** — 고장인지 아닌지 판단할 수 없는 상태가 가장 나쁘다. 타일과 같은
  * 스크립트가 같은 볼륨에 내려받는다.
  */
-export const BASEMAP_FONTS_URL = '/basemap/fonts'
+export const BASEMAP_FONTS_URL = withBase('/basemap/fonts')
 
 /** 자산이 없을 때 화면에 적는 말. 「지도가 없다」가 아니라 **왜 없는지**를 적는다. */
 export const BASEMAP_MISSING_NOTICE =
